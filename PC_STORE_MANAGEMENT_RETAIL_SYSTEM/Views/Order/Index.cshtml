@@ -1,0 +1,48 @@
+@model IEnumerable<OrderDto>
+@{
+    ViewData["Title"] = "Lịch Sử Đơn Hàng";
+}
+
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-2xl font-bold text-white mb-8"><i class="fa-solid fa-receipt mr-2 text-brand-400"></i>Lịch Sử Đặt Hàng</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-16 p-8 rounded-3xl border border-dashed border-slate-800 bg-slate-900/10">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-900 text-slate-500 text-3xl mb-4 border border-slate-800">
+                <i class="fa-solid fa-file-invoice"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Không có đơn hàng nào</h3>
+            <p class="text-slate-400 text-sm max-w-sm mx-auto">Bạn chưa đặt đơn hàng nào. Hãy mua sản phẩm tại cửa hàng để tạo đơn hàng đầu tiên.</p>
+        </div>
+    }
+    else
+    {
+        <div class="space-y-4">
+            @foreach (var order in Model)
+            {
+                <div class="p-6 rounded-2xl border border-slate-850 bg-slate-900/20 hover:border-slate-700 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-bold text-white">Đơn Hàng #@order.Id</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold @(order.Status == "Cancelled" ? "bg-rose-500/10 text-rose-450 border border-rose-500/20" : "bg-emerald-500/10 text-emerald-450 border border-emerald-500/20")">
+                                @order.Status
+                            </span>
+                        </div>
+                        <div class="text-xs text-slate-500 font-medium">Đặt ngày @order.OrderDate.ToString("f")</div>
+                        <div class="text-xs text-slate-400">Số lượng linh kiện: @order.OrderItems.Count sản phẩm</div>
+                    </div>
+                    <div class="flex items-center space-x-6 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-0 border-slate-800/60 pt-3 sm:pt-0">
+                        <div class="text-right">
+                            <span class="text-xs text-slate-500 block">Tổng tiền</span>
+                            <span class="text-base font-black text-white">@order.TotalAmount.ToString("C")</span>
+                        </div>
+                        <a asp-action="Details" asp-route-id="@order.Id" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-350 hover:bg-slate-700 hover:text-white transition-all">
+                            Xem Chi Tiết
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

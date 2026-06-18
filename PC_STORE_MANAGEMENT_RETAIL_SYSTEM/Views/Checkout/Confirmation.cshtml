@@ -1,0 +1,78 @@
+@model OrderDto
+@{
+    ViewData["Title"] = "Đặt Hàng Thành Công";
+}
+
+<div class="max-w-2xl mx-auto py-8">
+    <div class="p-8 rounded-3xl border border-slate-800 bg-slate-900/40 relative overflow-hidden shadow-2xl">
+        <!-- Success glow effect -->
+        <div class="absolute -top-32 -left-32 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+        <div class="text-center relative mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 text-3xl mb-4 border border-emerald-500/20">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h1 class="text-2xl font-black text-white">Đặt Hàng Thành Công!</h1>
+            <p class="text-slate-400 text-sm mt-1">Cảm ơn bạn đã mua sắm. Dưới đây là thông tin hóa đơn chi tiết của bạn.</p>
+        </div>
+
+        <!-- Invoice Info -->
+        <div class="space-y-6 relative border-t border-slate-800/80 pt-6">
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                    <span class="text-slate-500 text-xs block uppercase tracking-wide">Mã Số Đơn Hàng</span>
+                    <span class="text-slate-300 font-bold">#@Model.Id</span>
+                </div>
+                <div>
+                    <span class="text-slate-500 text-xs block uppercase tracking-wide">Thời Gian Đặt</span>
+                    <span class="text-slate-300">@Model.OrderDate.ToString("f")</span>
+                </div>
+                <div>
+                    <span class="text-slate-500 text-xs block uppercase tracking-wide">Hình Thức Thanh Toán</span>
+                    <span class="text-slate-300">@Model.PaymentMethod</span>
+                </div>
+                <div>
+                    <span class="text-slate-500 text-xs block uppercase tracking-wide">Địa Chỉ Nhận Hàng</span>
+                    <span class="text-slate-300 line-clamp-1">@Model.ShippingAddress</span>
+                </div>
+            </div>
+
+            <!-- Items and Serials Assigned -->
+            <div class="border-t border-slate-850 pt-5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5">Chi Tiết Thiết Bị Và Số Serial Nhận</h3>
+                <div class="space-y-3.5">
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-850 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+                            <div>
+                                <span class="font-bold text-white block">@item.ProductName</span>
+                                <span class="text-xs text-slate-500">Cấu hình: @item.VariantName</span>
+                            </div>
+                            <div class="flex flex-col sm:items-end">
+                                <span class="font-mono text-xs text-brand-300 font-semibold bg-brand-500/10 px-2 py-0.5 rounded border border-brand-500/20">
+                                    <i class="fa-solid fa-barcode mr-1 opacity-70"></i>@item.AssignedSerial
+                                </span>
+                                <span class="text-[10px] text-slate-500 mt-1"><i class="fa-solid fa-shield mr-1"></i>Bảo Hành 24 Tháng Kích Hoạt</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="border-t border-slate-850 pt-5 flex items-center justify-between">
+                <span class="text-slate-400 font-medium">Tổng Tiền Đã Thanh Toán</span>
+                <span class="text-2xl font-black text-emerald-400">@Model.TotalAmount.ToString("C")</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex items-center justify-center space-x-4 mt-8">
+        <a asp-area="" asp-controller="Shop" asp-action="Index" class="px-5 py-2.5 rounded-xl font-semibold border border-slate-700 bg-slate-800/30 hover:bg-slate-800 text-slate-350 hover:text-white transition-all">
+            Tiếp Tục Mua Sắm
+        </a>
+        <a asp-area="" asp-controller="Order" asp-action="Index" class="px-5 py-2.5 rounded-xl font-semibold bg-brand-600 hover:bg-brand-500 text-white shadow-md shadow-brand-600/10 transition-all">
+            Xem Lịch Sử Đơn Hàng
+        </a>
+    </div>
+</div>

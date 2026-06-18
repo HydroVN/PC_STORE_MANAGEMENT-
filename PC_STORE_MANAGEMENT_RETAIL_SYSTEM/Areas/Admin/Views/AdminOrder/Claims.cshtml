@@ -1,0 +1,83 @@
+@model IEnumerable<WarrantyClaimDto>
+@{
+    ViewData["Title"] = "Trung Tâm Xử Lý Bảo Hành";
+}
+
+<div class="border-b border-slate-800 pb-6 mb-8 flex items-center justify-between">
+    <div>
+        <h1 class="text-3xl font-extrabold text-white">Quản Lý Yêu Cầu Bảo Hành</h1>
+        <p class="text-slate-400 text-sm">Kiểm tra lỗi thiết bị, thực hiện sửa chữa hoặc đổi mới Serial thay thế cho khách hàng</p>
+    </div>
+</div>
+
+<div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/20">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-12 text-slate-550 text-xs">
+            <span>Hiện tại chưa có yêu cầu bảo hành nào từ khách hàng.</span>
+        </div>
+    }
+    else
+    {
+        <div class="space-y-6">
+            @foreach (var claim in Model)
+            {
+                <div class="p-6 rounded-2xl border border-slate-855 bg-slate-900/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-2 flex-grow">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-bold text-white">Yêu Cầu #@claim.Id</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold @(claim.Status == "Pending" ? "bg-amber-500/10 text-amber-400 border border-amber-500/20" : claim.Status == "Rejected" ? "bg-rose-500/10 text-rose-455 border border-rose-500/20" : "bg-emerald-500/10 text-emerald-450 border border-emerald-500/20")">
+                                @claim.Status
+                            </span>
+                        </div>
+                        <div class="text-xs text-slate-450">Tài khoản khách: <span class="text-slate-350 font-semibold">@claim.CustomerEmail</span></div>
+                        <div class="text-xs text-slate-450">Linh kiện: <span class="text-slate-300">@claim.ProductName (@claim.VariantName)</span></div>
+                        <div class="text-xs text-slate-500 font-mono">Serial bị lỗi: @claim.SerialNumber</div>
+                        <div class="text-xs text-slate-300 italic p-3 rounded-lg bg-slate-950/60 border border-slate-850/80">" @claim.Description "</div>
+                        
+                        @if (!string.IsNullOrEmpty(claim.ResolutionNotes))
+                        {
+                            <div class="text-xs text-slate-450 font-medium pt-2">
+                                <span class="text-slate-200 block font-bold">Ghi Chú Độ Phân Giải / Phương Án Giải Quyết:</span>
+                                @claim.ResolutionNotes
+                            </div>
+                        }
+                    </div>
+
+                    @if (claim.Status == "Pending" || claim.Status == "Processing")
+                    {
+                        <!-- Claim Processing Form -->
+                        <form asp-action="ProcessClaim" method="post" class="p-4 rounded-xl border border-slate-800 bg-slate-950/60 w-full md:w-80 space-y-4">
+                            <input type="hidden" name="claimId" value="@claim.Id" />
+                            
+                            <div>
+                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-450 mb-1.5">Trạng Thái Xử Lý</label>
+                                <select name="status" class="block w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-300 text-xs focus:outline-none focus:border-brand-500">
+                                    <option value="Processing">Đang kiểm tra sự cố (Processing)</option>
+                                    <option value="Repaired">Đã sửa chữa hoàn thành (Repaired - Giữ Serial cũ)</option>
+                                    <option value="Replaced">Đồng ý đổi mới (Replaced - Tự động cấp Serial mới)</option>
+                                    <option value="Rejected">Từ chối bảo hành (Rejected)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-450 mb-1.5">Ghi Chú Phản Hồi</label>
+                                <textarea name="resolutionNotes" rows="2" class="block w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-300 text-xs focus:outline-none focus:border-brand-500 placeholder-slate-600" placeholder="Phương án giải quyết chi tiết..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-2 rounded-lg text-xs font-bold bg-brand-600 hover:bg-brand-500 text-white shadow shadow-brand-600/10 transition-all">
+                                Hoàn Tất Xử Lý Yêu Cầu
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="text-xs text-slate-550 md:text-right whitespace-nowrap">
+                            Đã giải quyết ngày @claim.ClaimDate.ToString("d")
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>

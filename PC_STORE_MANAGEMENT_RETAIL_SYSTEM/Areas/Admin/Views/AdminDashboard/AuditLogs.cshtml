@@ -1,0 +1,69 @@
+@model IEnumerable<AuditLogDto>
+@{
+    ViewData["Title"] = "Nhật Ký Giao Dịch Hệ Thống";
+}
+
+<div class="border-b border-slate-800 pb-6 mb-8 flex items-center justify-between">
+    <div>
+        <h1 class="text-3xl font-extrabold text-white">Nhật Ký & Hoạt Động Hệ Thống</h1>
+        <p class="text-slate-400 text-sm">Xem lịch sử tương tác cơ sở dữ liệu, sửa đổi, tạo mới và xóa bỏ dữ liệu của nhân viên</p>
+    </div>
+    <a asp-action="Index" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800/30 hover:bg-slate-800 text-slate-350 hover:text-white transition-all">
+        Quay Lại Bảng Điều Khiển
+    </a>
+</div>
+
+<div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/20">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-12 text-slate-500 text-xs">
+            <span>Chưa ghi nhận nhật ký hệ thống nào. Các thao tác dữ liệu sẽ được ghi nhận tự động tại đây.</span>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                    <tr class="border-b border-slate-800 text-slate-500 font-bold uppercase tracking-wider">
+                        <th class="pb-3.5 font-semibold">Mã Log</th>
+                        <th class="pb-3.5 font-semibold">Người Thực Hiện</th>
+                        <th class="pb-3.5 font-semibold">Bảng Dữ Liệu</th>
+                        <th class="pb-3.5 font-semibold">Thao Tác</th>
+                        <th class="pb-3.5 font-semibold">Thời Gian</th>
+                        <th class="pb-3.5 font-semibold">Giá Trị Thay Đổi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-850">
+                    @foreach (var log in Model)
+                    {
+                        <tr class="hover:bg-slate-900/10">
+                            <td class="py-4 font-mono text-[10px] text-slate-400">#@log.Id</td>
+                            <td class="py-4 font-bold text-slate-300">@log.UserEmail</td>
+                            <td class="py-4 text-slate-400 font-medium">@log.TableName</td>
+                            <td class="py-4">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold @(log.Action == "Create" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" : log.Action == "Delete" ? "bg-rose-500/10 text-rose-455 border border-rose-500/20" : "bg-brand-500/10 text-brand-300 border border-brand-500/20")">
+                                    @log.Action
+                                </span>
+                            </td>
+                            <td class="py-4 text-slate-450">@log.Timestamp.ToString("g")</td>
+                            <td class="py-4 max-w-sm">
+                                <div class="space-y-1">
+                                    <div class="text-[10px] text-slate-550 font-mono line-clamp-1"><span class="text-slate-450">Khoá PK:</span> @log.KeyValues</div>
+                                    @if (!string.IsNullOrEmpty(log.OldValues))
+                                    {
+                                        <div class="text-[10px] text-slate-550 font-mono line-clamp-1"><span class="text-slate-450">Giá trị cũ:</span> @log.OldValues</div>
+                                    }
+                                    @if (!string.IsNullOrEmpty(log.NewValues))
+                                    {
+                                        <div class="text-[10px] text-slate-550 font-mono line-clamp-1"><span class="text-slate-450">Giá trị mới:</span> @log.NewValues</div>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

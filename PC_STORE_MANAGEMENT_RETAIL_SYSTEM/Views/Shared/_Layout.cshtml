@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PC Store Retail</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-950 selection:bg-brand-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-900/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="flex items-center space-x-3 group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 text-white font-bold text-xl shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform duration-300">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">
+                            PC STORE RETAIL
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex space-x-1">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors">
+                        <i class="fa-solid fa-house mr-1.5 opacity-70"></i>Trang Chủ
+                    </a>
+                    <a asp-area="" asp-controller="Shop" asp-action="Index" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors">
+                        <i class="fa-solid fa-store mr-1.5 opacity-70"></i>Cửa Hàng
+                    </a>
+                    
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-area="" asp-controller="Cart" asp-action="Index" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors">
+                            <i class="fa-solid fa-cart-shopping mr-1.5 opacity-70"></i>Giỏ Hàng
+                        </a>
+                        <a asp-area="" asp-controller="Order" asp-action="Index" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors">
+                            <i class="fa-solid fa-receipt mr-1.5 opacity-70"></i>Đơn Hàng
+                        </a>
+                        <a asp-area="" asp-controller="Warranty" asp-action="Index" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 transition-colors">
+                            <i class="fa-solid fa-shield-halved mr-1.5 opacity-70"></i>Bảo Hành
+                        </a>
+                        
+                        @if (User.IsInRole("Administrator") || User.IsInRole("Employee"))
+                        {
+                            <a asp-area="Admin" asp-controller="AdminDashboard" asp-action="Index" class="px-4 py-2 rounded-lg text-sm font-medium text-emerald-400 hover:text-emerald-300 hover:bg-emerald-950/30 transition-colors border border-emerald-900/30">
+                                <i class="fa-solid fa-gauge mr-1.5 opacity-80"></i>Quản Trị Viên
+                            </a>
+                        }
+                    }
+                </nav>
+
+                <!-- Auth Buttons -->
+                <div class="flex items-center space-x-3">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="hidden sm:flex flex-col text-right mr-2">
+                            <span class="text-xs text-slate-400">Đã đăng nhập với</span>
+                            <span class="text-sm font-semibold text-slate-200">@User.Identity.Name</span>
+                        </div>
+                        <a asp-area="" asp-controller="Auth" asp-action="Logout" class="flex items-center space-x-2 px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/30 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 hover:border-slate-600 transition-all">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span class="hidden sm:inline">Đăng Xuất</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-area="" asp-controller="Auth" asp-action="Login" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                            Đăng Nhập
+                        </a>
+                        <a asp-area="" asp-controller="Auth" asp-action="Register" class="px-4 py-2 rounded-xl text-sm font-medium bg-brand-600 text-white hover:bg-brand-500 shadow-md shadow-brand-600/10 hover:shadow-brand-600/20 transition-all">
+                            Đăng Ký
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Notification Banners -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="mb-6 flex items-center justify-between p-4 rounded-xl border border-emerald-900 bg-emerald-950/40 text-emerald-200 shadow-lg shadow-emerald-950/20 animate-fade-in">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+                    <span>@TempData["SuccessMessage"]</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-emerald-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="mb-6 flex items-center justify-between p-4 rounded-xl border border-rose-900 bg-rose-950/40 text-rose-200 shadow-lg shadow-rose-950/20 animate-fade-in">
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-circle-exclamation text-rose-400 text-lg"></i>
+                    <span>@TempData["ErrorMessage"]</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-rose-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-900/40 py-8 mt-12 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                &copy; 2026 - <span class="text-slate-200 font-medium">Hệ Thống Quản Lý Bán Lẻ PC Store</span>. Bảo lưu mọi quyền.
+            </div>
+            <div class="flex space-x-6">
+                <a asp-area="" asp-controller="Home" asp-action="Privacy" class="hover:text-white transition-colors">Chính Sách Bảo Mật</a>
+                <a href="#" class="hover:text-white transition-colors">Điều Khoản Dịch Vụ</a>
+                <a href="#" class="hover:text-white transition-colors">Trung Tâm Hỗ Trợ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,82 @@
+@model OrderDto
+@{
+    ViewData["Title"] = $"Chi Tiết Đơn Hàng #{Model.Id}";
+}
+
+<div class="max-w-3xl mx-auto">
+    <!-- Breadcrumbs -->
+    <nav class="flex text-xs text-slate-500 mb-6 space-x-2">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="hover:text-slate-350">Trang chủ</a>
+        <span>/</span>
+        <a asp-area="" asp-controller="Order" asp-action="Index" class="hover:text-slate-350">Đơn hàng của tôi</a>
+        <span>/</span>
+        <span class="text-slate-300 font-medium">Đơn hàng #@Model.Id</span>
+    </nav>
+
+    <div class="p-8 rounded-3xl border border-slate-800 bg-slate-900/40 space-y-6 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-5">
+            <div>
+                <h1 class="text-2xl font-black text-white">Chi Tiết Đơn Hàng</h1>
+                <span class="text-xs text-slate-500 font-mono">Mã số hóa đơn: #@Model.Id</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold @(Model.Status == "Cancelled" ? "bg-rose-500/10 text-rose-450 border border-rose-500/20" : "bg-emerald-500/10 text-emerald-450 border border-emerald-500/20")">
+                @Model.Status
+            </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 text-sm">
+            <div>
+                <span class="text-slate-500 text-xs block uppercase">Ngày đặt hàng</span>
+                <span class="text-slate-350">@Model.OrderDate.ToString("f")</span>
+            </div>
+            <div>
+                <span class="text-slate-500 text-xs block uppercase">Phương thức thanh toán</span>
+                <span class="text-slate-350">@Model.PaymentMethod</span>
+            </div>
+            <div class="col-span-2">
+                <span class="text-slate-500 text-xs block uppercase">Địa chỉ nhận hàng</span>
+                <span class="text-slate-350 leading-relaxed">@Model.ShippingAddress</span>
+            </div>
+        </div>
+
+        <hr class="border-slate-800" />
+
+        <!-- Order Items -->
+        <div class="space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Linh Kiện Đã Mua</h3>
+            <div class="space-y-3">
+                @foreach (var item in Model.OrderItems)
+                {
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-850 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
+                        <div>
+                            <span class="font-bold text-white block">@item.ProductName</span>
+                            <span class="text-xs text-slate-500">Cấu hình: @item.VariantName</span>
+                            <span class="text-xs text-slate-550 block font-mono">Sku: @item.Sku</span>
+                        </div>
+                        <div class="flex flex-col sm:items-end gap-1.5">
+                            <span class="font-mono text-xs text-brand-300 font-semibold bg-brand-500/10 px-2 py-0.5 rounded border border-brand-500/20">
+                                <i class="fa-solid fa-barcode mr-1 opacity-70"></i>@item.AssignedSerial
+                            </span>
+                            <div class="flex items-center space-x-2 text-[10px] text-slate-500">
+                                <span>@item.Price.ToString("C")</span>
+                                @if (!string.IsNullOrEmpty(item.AssignedSerial))
+                                {
+                                    <span>|</span>
+                                    <a asp-area="" asp-controller="Warranty" asp-action="Claim" asp-route-serialNumber="@item.AssignedSerial" class="text-brand-400 hover:text-brand-300 font-semibold">
+                                        Yêu Cầu Hỗ Trợ
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Total -->
+        <div class="border-t border-slate-800 pt-5 flex items-center justify-between">
+            <span class="text-slate-400 font-semibold">Tổng số tiền thanh toán</span>
+            <span class="text-xl font-black text-white">@Model.TotalAmount.ToString("C")</span>
+        </div>
+    </div>
+</div>

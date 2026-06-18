@@ -1,0 +1,43 @@
+@model ClaimViewModel
+@{
+    ViewData["Title"] = "Gửi Yêu Cầu Bảo Hành";
+}
+
+<div class="max-w-md mx-auto">
+    <!-- Breadcrumbs -->
+    <nav class="flex text-xs text-slate-500 mb-6 space-x-2">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="hover:text-slate-350">Trang chủ</a>
+        <span>/</span>
+        <a asp-area="" asp-controller="Warranty" asp-action="Index" class="hover:text-slate-350">Bảo hành</a>
+        <span>/</span>
+        <span class="text-slate-300 font-medium">Yêu cầu mới</span>
+    </nav>
+
+    <div class="relative p-8 rounded-3xl border border-slate-800 bg-slate-900/40 shadow-2xl">
+        <h2 class="text-2xl font-black text-white mb-2">Gửi Yêu Cầu Hỗ Trợ</h2>
+        <p class="text-slate-450 text-sm mb-6">Mô tả chi tiết sự cố phần cứng bạn đang gặp phải với sản phẩm.</p>
+
+        <form asp-action="Claim" method="post" class="space-y-5">
+            <div asp-validation-summary="ModelOnly" class="p-3 rounded-xl border border-rose-900/50 bg-rose-950/20 text-rose-200 text-sm"></div>
+
+            <!-- Serial Number -->
+            <div>
+                <label asp-for="SerialNumber" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Số Serial Của Thiết Bị</label>
+                <input asp-for="SerialNumber" class="block w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-650 text-sm font-mono focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors" placeholder="SN-XXXX-XXXX" />
+                <span asp-validation-for="SerialNumber" class="block mt-1.5 text-xs text-rose-400"></span>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label asp-for="Description" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Mô Tả Lỗi Phần Cứng</label>
+                <textarea asp-for="Description" rows="4" class="block w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-255 placeholder-slate-650 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors" placeholder="Vui lòng cung cấp chi tiết lỗi gặp phải (ví dụ: máy tính bị sập nguồn liên tục, lỗi ram màn hình xanh)..."></textarea>
+                <span asp-validation-for="Description" class="block mt-1.5 text-xs text-rose-400"></span>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="w-full py-3.5 rounded-xl font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/10 hover:shadow-brand-600/20 transition-all">
+                Gửi Yêu Cầu Hỗ Trợ
+            </button>
+        </form>
+    </div>
+</div>

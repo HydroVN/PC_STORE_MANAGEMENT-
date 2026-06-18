@@ -1,0 +1,57 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng Nhập Hệ Thống";
+}
+
+<div class="max-w-md mx-auto py-12 px-4 sm:px-6">
+    <div class="relative p-8 rounded-3xl border border-slate-800 bg-slate-900/50 backdrop-blur-md shadow-2xl overflow-hidden">
+        <!-- Background light effect -->
+        <div class="absolute -top-32 -right-32 w-64 h-64 rounded-full bg-brand-500/10 blur-3xl"></div>
+        
+        <div class="relative mb-8 text-center">
+            <h2 class="text-3xl font-extrabold text-white mb-2">Chào Mừng Trở Lại</h2>
+            <p class="text-slate-400 text-sm">Đăng nhập để tùy chỉnh cấu hình máy tính & quản lý bảo hành</p>
+        </div>
+
+        <form asp-action="Login" method="post" class="relative space-y-6">
+            <input type="hidden" asp-for="ReturnUrl" />
+            
+            <div asp-validation-summary="ModelOnly" class="p-3 rounded-xl border border-rose-900/50 bg-rose-950/20 text-rose-200 text-sm"></div>
+
+            <!-- Email -->
+            <div>
+                <label asp-for="Email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Địa Chỉ Email</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <input asp-for="Email" class="block w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors" placeholder="user@gmail.com" />
+                </div>
+                <span asp-validation-for="Email" class="block mt-1.5 text-xs text-rose-400"></span>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label asp-for="Password" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Mật Khẩu</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input asp-for="Password" class="block w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors" placeholder="••••••••" />
+                </div>
+                <span asp-validation-for="Password" class="block mt-1.5 text-xs text-rose-400"></span>
+            </div>
+
+            <!-- Action button -->
+            <button type="submit" class="w-full py-3.5 rounded-xl font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/10 hover:shadow-brand-600/20 hover:scale-[1.01] active:scale-[0.99] transition-all">
+                Đăng Nhập
+            </button>
+
+            <!-- Links -->
+            <div class="text-center pt-4 border-t border-slate-800/60">
+                <span class="text-slate-500 text-sm">Chưa có tài khoản?</span>
+                <a asp-action="Register" class="text-brand-400 hover:text-brand-300 font-semibold text-sm ml-1.5 transition-colors">Đăng Ký Ngay</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,111 @@
+@model IEnumerable<ProductDto>
+@{
+    ViewData["Title"] = "Danh Mục Sản Phẩm";
+    var categories = ViewBag.Categories as IEnumerable<Category>;
+    var search = ViewBag.Search as string;
+    var selectedCategoryId = ViewBag.SelectedCategoryId as int?;
+}
+
+<div class="flex flex-col lg:flex-row gap-8">
+    <!-- Sidebar Filter -->
+    <aside class="w-full lg:w-64 flex-shrink-0">
+        <div class="sticky top-20 p-6 rounded-2xl border border-slate-800 bg-slate-900/40 space-y-6">
+            <h2 class="text-lg font-bold text-white mb-4"><i class="fa-solid fa-filter mr-2 text-brand-400"></i>Bộ Lọc</h2>
+            
+            <!-- Search Form -->
+            <form method="get" asp-area="" asp-controller="Shop" asp-action="Index">
+                <div class="relative">
+                    <input type="text" name="search" value="@search" placeholder="Tìm kiếm sản phẩm..." class="w-full pl-3 pr-10 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-slate-300 placeholder-slate-600 text-sm focus:outline-none focus:border-brand-500" />
+                    <button type="submit" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-white">
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Category Links -->
+            <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Danh Mục</h3>
+                <ul class="space-y-1.5">
+                    <li>
+                        <a asp-action="Index" asp-route-search="@search" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all @(selectedCategoryId == null ? "bg-brand-600/10 text-brand-400 font-semibold" : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/30")">
+                            <span>Tất Cả Sản Phẩm</span>
+                            <i class="fa-solid fa-chevron-right text-[10px] opacity-50"></i>
+                        </a>
+                    </li>
+                    @if (categories != null)
+                    {
+                        @foreach (var cat in categories.Where(c => c.ParentCategoryId == null))
+                        {
+                            <li>
+                                <div class="px-3 py-1.5 text-xs font-bold text-slate-500 uppercase tracking-wide mt-2">@cat.Name</div>
+                                <ul class="pl-2 space-y-1">
+                                    @foreach (var sub in cat.SubCategories)
+                                    {
+                                        <li>
+                                            <a asp-action="Index" asp-route-categoryId="@sub.Id" asp-route-search="@search" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs transition-all @(selectedCategoryId == sub.Id ? "bg-brand-600/10 text-brand-400 font-semibold" : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20")">
+                                                <span>@sub.Name</span>
+                                                <i class="fa-solid fa-chevron-right text-[8px] opacity-40"></i>
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    }
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Product Grid -->
+    <section class="flex-grow">
+        @if (!Model.Any())
+        {
+            <div class="text-center py-16 p-8 rounded-3xl border border-dashed border-slate-800 bg-slate-900/10">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-900 text-slate-500 text-3xl mb-4 border border-slate-800">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-1">Không tìm thấy sản phẩm</h3>
+                <p class="text-slate-400 text-sm max-w-sm mx-auto">Chúng tôi không tìm thấy linh kiện nào phù hợp. Vui lòng thử xóa tìm kiếm hoặc chọn danh mục khác.</p>
+            </div>
+        }
+        else
+        {
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                @foreach (var product in Model)
+                {
+                    <div class="group rounded-2xl border border-slate-800 bg-slate-900/30 hover:bg-slate-900/80 hover:border-slate-700 transition-all duration-300 flex flex-col h-full overflow-hidden">
+                        <!-- Image -->
+                        <div class="aspect-video w-full overflow-hidden bg-slate-950 relative">
+                            <img src="@product.ImageUrl" alt="@product.Name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 right-4 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900/80 text-brand-300 border border-slate-700">
+                                @product.CategoryName
+                            </span>
+                        </div>
+
+                        <!-- Info -->
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-400 transition-colors mb-2 line-clamp-1">
+                                @product.Name
+                            </h3>
+                            <p class="text-slate-400 text-xs mb-4 line-clamp-2 leading-relaxed flex-grow">
+                                @product.Description
+                            </p>
+                            
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-850">
+                                <div class="flex flex-col">
+                                    <span class="text-[10px] text-slate-500 uppercase">Giá khởi điểm</span>
+                                    <span class="text-lg font-black text-white">@product.BasePrice.ToString("C")</span>
+                                </div>
+                                <a asp-action="Details" asp-route-id="@product.Id" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white shadow-md shadow-brand-600/10 transition-all">
+                                    Cấu Hình & Mua
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+</div>

@@ -1,0 +1,113 @@
+@model IEnumerable<ProductDto>
+@{
+    ViewData["Title"] = "Trang Chủ - Cửa Hàng Linh Kiện PC Cao Cấp";
+}
+
+<!-- Hero Banner -->
+<div class="relative rounded-3xl overflow-hidden mb-12 bg-slate-900 border border-slate-800 shadow-2xl">
+    <!-- Glowing background elements -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-500/10 blur-3xl"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-indigo-500/10 blur-3xl"></div>
+    
+    <div class="relative px-8 py-16 sm:px-16 sm:py-24 max-w-3xl">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-300 border border-brand-500/20 mb-6">
+            <i class="fa-solid fa-bolt mr-1.5 animate-pulse"></i>Lựa Chọn Phần Cứng Thế Hệ Mới
+        </span>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6">
+            Xây Dựng <span class="bg-gradient-to-r from-brand-400 to-indigo-400 bg-clip-text text-transparent">Cấu Hình Mơ Ước</span>
+        </h1>
+        <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+            Tự do cấu hình máy trạm doanh nghiệp, PC gaming đỉnh cao và lựa chọn linh kiện cao cấp chính hãng. Tất cả sản phẩm đều được kiểm soát số serial riêng biệt và cam kết bảo hành dài hạn.
+        </p>
+        <div class="flex flex-wrap gap-4">
+            <a asp-controller="Shop" asp-action="Index" class="px-6 py-3.5 rounded-xl font-semibold bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/20 transition-all flex items-center space-x-2">
+                <span>Khám Phá Cửa Hàng</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#featured" class="px-6 py-3.5 rounded-xl font-semibold border border-slate-700 bg-slate-800/30 hover:bg-slate-800 text-slate-300 hover:text-white transition-all">
+                Tìm Hiểu Thêm
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-cubes"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">Tự Chọn Cấu Hình</h3>
+        <p class="text-slate-400 text-sm">
+            Dễ dàng thay đổi tùy chọn linh kiện (phiên bản Tray OEM hay Hộp chính hãng) với giá cả được cập nhật trực quan theo thời gian thực.
+        </p>
+    </div>
+    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-barcode"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">Quản Lý Số Serial</h3>
+        <p class="text-slate-450 text-sm">
+            Mỗi linh kiện phần cứng bán ra đều được gán mã serial định danh riêng biệt để quản lý xuất xứ và bảo hành.
+        </p>
+    </div>
+    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/50 hover:border-slate-700 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-2">Yêu Cầu Bảo Hành Online</h3>
+        <p class="text-slate-400 text-sm">
+            Gửi yêu cầu sửa chữa lỗi phần cứng trực tuyến dễ dàng. Tự động đổi mới serial phần cứng khi được duyệt đổi trả.
+        </p>
+    </div>
+</div>
+
+<!-- Featured Products Section -->
+<div id="featured" class="mb-12">
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h2 class="text-2xl font-bold text-white">Sản Phẩm Nổi Bật</h2>
+            <p class="text-slate-450 text-sm">Khám phá các linh kiện và cấu hình được ưa chuộng hàng đầu</p>
+        </div>
+        <a asp-controller="Shop" asp-action="Index" class="text-brand-400 hover:text-brand-300 text-sm font-semibold flex items-center space-x-1.5">
+            <span>Xem tất cả</span>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+        </a>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        @foreach (var product in Model.Take(3))
+        {
+            <div class="group relative rounded-2xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-slate-700 overflow-hidden transition-all duration-300 flex flex-col h-full">
+                <!-- Image Container -->
+                <div class="aspect-video w-full overflow-hidden bg-slate-950 relative">
+                    <img src="@product.ImageUrl" alt="@product.Name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 right-4 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900/80 text-brand-300 border border-slate-700">
+                        @product.CategoryName
+                    </span>
+                </div>
+                
+                <!-- Details -->
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-lg font-bold text-white group-hover:text-brand-400 transition-colors mb-2 line-clamp-1">
+                        @product.Name
+                    </h3>
+                    <p class="text-slate-400 text-sm mb-4 line-clamp-2 leading-relaxed flex-grow">
+                        @product.Description
+                    </p>
+                    <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-800/60">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-slate-500 uppercase">Giá khởi điểm</span>
+                            <span class="text-xl font-black text-white">@product.BasePrice.ToString("C")</span>
+                        </div>
+                        <a asp-controller="Shop" asp-action="Details" asp-route-id="@product.Id" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-200 hover:bg-brand-600 hover:text-white transition-all">
+                            Xem Cấu Hình
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

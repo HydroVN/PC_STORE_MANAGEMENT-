@@ -1,0 +1,100 @@
+@model OrderDto
+@{
+    ViewData["Title"] = $"Xử Lý Đơn Hàng #{Model.Id}";
+}
+
+<div class="max-w-3xl mx-auto">
+    <!-- Breadcrumbs -->
+    <nav class="flex text-xs text-slate-500 mb-6 space-x-2">
+        <a asp-area="Admin" asp-controller="AdminDashboard" asp-action="Index" class="hover:text-slate-350">Dashboard</a>
+        <span>/</span>
+        <a asp-action="Index" class="hover:text-slate-350">Quản lý đơn hàng</a>
+        <span>/</span>
+        <span class="text-slate-300 font-medium">Chi tiết vận đơn</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Order details card -->
+        <div class="lg:col-span-2 p-8 rounded-3xl border border-slate-800 bg-slate-900/40 space-y-6 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-5">
+                <div>
+                    <h1 class="text-2xl font-black text-white">Chi Tiết Đơn Hàng</h1>
+                    <span class="text-xs text-slate-500 font-mono">Hóa đơn tham chiếu: #@Model.Id</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold @(Model.Status == "Cancelled" ? "bg-rose-500/10 text-rose-455 border border-rose-500/20" : "bg-emerald-500/10 text-emerald-450 border border-emerald-500/20")">
+                    @Model.Status
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                    <span class="text-slate-500 text-xs block uppercase">Ngày Đặt Hàng</span>
+                    <span class="text-slate-355">@Model.OrderDate.ToString("f")</span>
+                </div>
+                <div>
+                    <span class="text-slate-500 text-xs block uppercase">Hình Thức Thanh Toán</span>
+                    <span class="text-slate-355">@Model.PaymentMethod</span>
+                </div>
+                <div class="col-span-2">
+                    <span class="text-slate-500 text-xs block uppercase">Địa Chỉ Nhận Hàng</span>
+                    <span class="text-slate-355 leading-relaxed">@Model.ShippingAddress</span>
+                </div>
+            </div>
+
+            <hr class="border-slate-800" />
+
+            <!-- Order Items -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Linh Kiện Trong Đơn</h3>
+                <div class="space-y-3">
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <div class="p-4 rounded-xl bg-slate-950 border border-slate-850 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
+                            <div>
+                                <span class="font-bold text-white block">@item.ProductName</span>
+                                <span class="text-xs text-slate-500">Cấu hình: @item.VariantName</span>
+                                <span class="text-xs text-slate-550 block font-mono">Sku: @item.Sku</span>
+                            </div>
+                            <div class="flex flex-col sm:items-end gap-1">
+                                <span class="font-mono text-xs text-brand-300 font-semibold bg-brand-500/10 px-2 py-0.5 rounded border border-brand-500/20">
+                                    <i class="fa-solid fa-barcode mr-1 opacity-70"></i>@item.AssignedSerial
+                                </span>
+                                <span class="text-[10px] text-slate-500">@item.Price.ToString("C") mỗi chiếc</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Total -->
+            <div class="border-t border-slate-800 pt-5 flex items-center justify-between">
+                <span class="text-slate-400 font-semibold">Tổng Doanh Thu</span>
+                <span class="text-xl font-black text-white">@Model.TotalAmount.ToString("C")</span>
+            </div>
+        </div>
+
+        <!-- Fulfill Control Card -->
+        <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 h-fit space-y-6">
+            <h2 class="text-lg font-bold text-white">Cập Nhật Trạng Thái</h2>
+            
+            <form asp-action="UpdateStatus" method="post" class="space-y-4">
+                <input type="hidden" name="orderId" value="@Model.Id" />
+                
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-450 mb-2">Trạng Thái Vận Đơn</label>
+                    <select name="status" class="block w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-300 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                        <option value="Paid" selected="@(Model.Status == "Paid")">Đã Thanh Toán (Paid)</option>
+                        <option value="Processing" selected="@(Model.Status == "Processing")">Đang Xử Lý (Processing)</option>
+                        <option value="Shipped" selected="@(Model.Status == "Shipped")">Đã Giao Vận (Shipped)</option>
+                        <option value="Completed" selected="@(Model.Status == "Completed")">Đã Hoàn Thành (Completed)</option>
+                        <option value="Cancelled" selected="@(Model.Status == "Cancelled")">Hủy Đơn & Trả Kho (Cancelled)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/10 transition-all">
+                    Lưu Trạng Thái
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

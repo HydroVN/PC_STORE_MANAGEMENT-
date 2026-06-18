@@ -1,0 +1,87 @@
+@model IEnumerable<Category>
+@{
+    ViewData["Title"] = "Quản Lý Danh Mục";
+}
+
+<div class="border-b border-slate-800 pb-6 mb-8 flex items-center justify-between">
+    <div>
+        <h1 class="text-3xl font-extrabold text-white">Quản Lý Danh Mục</h1>
+        <p class="text-slate-400 text-sm">Cấu trúc cây danh mục sản phẩm và linh kiện</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Categories List -->
+    <div class="lg:col-span-2 p-6 rounded-2xl border border-slate-800 bg-slate-900/20 space-y-4">
+        <h2 class="text-lg font-bold text-white mb-4">Cấu Trúc Cây Danh Mục</h2>
+        
+        @if (!Model.Any())
+        {
+            <div class="text-center py-8 text-slate-500 text-xs">
+                <span>Chưa có danh mục nào được cấu hình.</span>
+            </div>
+        }
+        else
+        {
+            <div class="space-y-4">
+                @foreach (var parent in Model.Where(c => c.ParentCategoryId == null))
+                {
+                    <div class="p-4 rounded-xl border border-slate-850 bg-slate-950/40">
+                        <div class="flex items-center justify-between font-bold text-slate-200">
+                            <span>@parent.Name</span>
+                            <form asp-action="DeleteCategory" asp-route-id="@parent.Id" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa danh mục này? (Toàn bộ sản phẩm con sẽ mất liên kết danh mục)');">
+                                <button type="submit" class="text-slate-500 hover:text-rose-455 transition-colors">
+                                    <i class="fa-solid fa-trash-can text-sm"></i>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Subcategories -->
+                        @if (parent.SubCategories.Any())
+                        {
+                            <ul class="pl-4 mt-2 space-y-2 border-l border-slate-800">
+                                @foreach (var child in parent.SubCategories)
+                                {
+                                    <li class="flex items-center justify-between text-xs text-slate-400 pl-3 relative before:content-[''] before:absolute before:left-0 before:top-2 before:w-2 before:h-[1px] before:bg-slate-800">
+                                        <span>@child.Name</span>
+                                        <form asp-action="DeleteCategory" asp-route-id="@child.Id" method="post">
+                                            <button type="submit" class="text-slate-600 hover:text-rose-455 transition-colors">
+                                                <i class="fa-solid fa-xmark text-xs"></i>
+                                            </button>
+                                        </form>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Create Category Form -->
+    <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 h-fit space-y-5">
+        <h2 class="text-lg font-bold text-white">Thêm Danh Mục Mới</h2>
+        <form asp-action="CreateCategory" method="post" class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Tên Danh Mục</label>
+                <input type="text" name="name" class="block w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-650 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors" placeholder="Ví dụ: Ổ Cứng SSD" required />
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Danh Mục Cha (Tùy Chọn)</label>
+                <select name="parentCategoryId" class="block w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-300 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                    <option value="">Không có (Danh Mục Gốc)</option>
+                    @foreach (var cat in Model.Where(c => c.ParentCategoryId == null))
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl font-bold bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/10 transition-all">
+                Thêm Danh Mục
+            </button>
+        </form>
+    </div>
+</div>
